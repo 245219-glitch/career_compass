@@ -76,7 +76,11 @@ module.exports = (c) => {
     try { r = await fetch(url, { signal: AbortSignal.timeout(10000), headers: { 'User-Agent': 'CareerCompass', Accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN ? { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN } : {}) } }); }
     catch (e) { throw ghFail(502, 'The server cannot reach GitHub. Check the internet connection.'); }
     if (r.status === 404) throw ghFail(404, 'GitHub user not found.');
-    if (r.status === 403 || r.status === 429) throw ghFail(429, 'GitHub rate limit reached. Add GITHUB_TOKEN to server/.env (raises the limit to 5000/hour) or try again later.');
+    if (r.status === 401) throw ghFail(502, 'GitHub rejected the token. Check GITHUB_TOKEN in server/.env (the token alone on the line, no spaces or comments).');
+    if (r.status === 403 || r.status === 429) {
+      const reset = Number(r.headers.get('x-ratelimit-reset')), when = reset ? ' It resets at ' + new Date(reset * 1000).toLocaleTimeString() + '.' : '';
+      throw ghFail(429, 'GitHub rate limit reached.' + when + ' Add GITHUB_TOKEN to server/.env to raise the limit to 5000/hour.');
+    }
     if (!r.ok) throw ghFail(502, 'GitHub request failed (HTTP ' + r.status + ').');
     return r.json();
   }

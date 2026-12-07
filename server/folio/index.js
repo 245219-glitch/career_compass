@@ -132,7 +132,8 @@ async function ghFetch(u, force) {
   const bad = (status, msg) => Object.assign(new Error(msg), { status, errors: [msg] });
   if (!/^[A-Za-z0-9-]{1,39}$/.test(u)) throw bad(400, 'Invalid GitHub username');
   if (!force && cache[u] && Date.now() - cache[u].t < 6e5) return cache[u].d;
-  const H = { headers: { 'User-Agent': 'folio-studio', Accept: 'application/vnd.github+json' } };
+    const H = { headers: { 'User-Agent': 'folio-studio', Accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN ? { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN } : {}) } };
+  
   const [ur, rr] = await Promise.all([fetch(`https://api.github.com/users/${u}`, H), fetch(`https://api.github.com/users/${u}/repos?per_page=100&sort=updated`, H)]);
   if (ur.status === 404) throw bad(404, 'GitHub user not found');
   if (!ur.ok || !rr.ok) throw bad(502, 'GitHub is unavailable or rate-limited. Try again later.');
