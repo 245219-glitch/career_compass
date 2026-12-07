@@ -1,0 +1,4 @@
+.scale-frame { position: relative; overflow: hidden; width: 100%; }
+.scale-inner { transform-origin: top left; pointer-events: none; position: absolute; top: 0; left: 0; }
+.verify-banner { padding: 9px 28px; background: rgba(245, 185, 66, .18); border-bottom: 1px solid rgba(245, 185, 66, .45); font-size: .88rem; }
+.oauth-row { display: grid; gap: 8px; margin-top: 12px; }

@@ -1,0 +1,495 @@
+{
+ "careers": [
+  {
+   "name": "Frontend Developer",
+   "icon": "🖥️",
+   "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Git",
+    "TypeScript",
+    "Testing"
+   ],
+   "salary": [
+    80,
+    180,
+    350
+   ],
+   "usd": [
+    45,
+    85,
+    130
+   ],
+   "demand": {
+    "pk": 88,
+    "global": 82
+   }
+  },
+  {
+   "name": "Backend Developer",
+   "icon": "⚙️",
+   "skills": [
+    "Node.js",
+    "SQL",
+    "REST APIs",
+    "Git",
+    "Docker",
+    "MongoDB",
+    "Testing"
+   ],
+   "salary": [
+    90,
+    200,
+    400
+   ],
+   "usd": [
+    55,
+    95,
+    145
+   ],
+   "demand": {
+    "pk": 80,
+    "global": 85
+   }
+  },
+  {
+   "name": "Full Stack Developer",
+   "icon": "🧩",
+   "skills": [
+    "JavaScript",
+    "React",
+    "Node.js",
+    "SQL",
+    "MongoDB",
+    "Git",
+    "REST APIs",
+    "Docker"
+   ],
+   "salary": [
+    95,
+    220,
+    420
+   ],
+   "usd": [
+    55,
+    100,
+    150
+   ],
+   "demand": {
+    "pk": 92,
+    "global": 88
+   }
+  },
+  {
+   "name": "Data Scientist",
+   "icon": "📊",
+   "skills": [
+    "Python",
+    "SQL",
+    "Statistics",
+    "Pandas",
+    "Machine Learning",
+    "Data Visualization"
+   ],
+   "salary": [
+    110,
+    250,
+    480
+   ],
+   "usd": [
+    65,
+    115,
+    170
+   ],
+   "demand": {
+    "pk": 70,
+    "global": 90
+   }
+  },
+  {
+   "name": "ML Engineer",
+   "icon": "🤖",
+   "skills": [
+    "Python",
+    "Machine Learning",
+    "Deep Learning",
+    "Statistics",
+    "Docker",
+    "Git"
+   ],
+   "salary": [
+    130,
+    300,
+    550
+   ],
+   "usd": [
+    75,
+    130,
+    190
+   ],
+   "demand": {
+    "pk": 62,
+    "global": 92
+   }
+  },
+  {
+   "name": "DevOps Engineer",
+   "icon": "🚀",
+   "skills": [
+    "Linux",
+    "Docker",
+    "CI/CD",
+    "Git",
+    "AWS",
+    "Kubernetes",
+    "Python"
+   ],
+   "salary": [
+    110,
+    260,
+    480
+   ],
+   "usd": [
+    65,
+    115,
+    165
+   ],
+   "demand": {
+    "pk": 68,
+    "global": 84
+   }
+  },
+  {
+   "name": "Mobile Developer",
+   "icon": "📱",
+   "skills": [
+    "JavaScript",
+    "React Native",
+    "Flutter",
+    "Git",
+    "REST APIs",
+    "Testing"
+   ],
+   "salary": [
+    85,
+    190,
+    360
+   ],
+   "usd": [
+    50,
+    90,
+    135
+   ],
+   "demand": {
+    "pk": 75,
+    "global": 72
+   }
+  },
+  {
+   "name": "UI/UX Designer",
+   "icon": "🎨",
+   "skills": [
+    "Figma",
+    "User Research",
+    "Wireframing",
+    "CSS",
+    "Prototyping"
+   ],
+   "salary": [
+    70,
+    150,
+    300
+   ],
+   "usd": [
+    40,
+    75,
+    115
+   ],
+   "demand": {
+    "pk": 66,
+    "global": 70
+   }
+  },
+  {
+   "name": "QA Engineer",
+   "icon": "🧪",
+   "skills": [
+    "Testing",
+    "Selenium",
+    "JavaScript",
+    "SQL",
+    "Git",
+    "CI/CD"
+   ],
+   "salary": [
+    70,
+    150,
+    280
+   ],
+   "usd": [
+    40,
+    70,
+    105
+   ],
+   "demand": {
+    "pk": 58,
+    "global": 64
+   }
+  },
+  {
+   "name": "Cybersecurity Analyst",
+   "icon": "🛡️",
+   "skills": [
+    "Linux",
+    "Networking",
+    "Python",
+    "Security Fundamentals",
+    "SQL"
+   ],
+   "salary": [
+    100,
+    230,
+    440
+   ],
+   "usd": [
+    60,
+    105,
+    160
+   ],
+   "demand": {
+    "pk": 55,
+    "global": 86
+   }
+  }
+ ],
+ "questions": {
+  "JavaScript": [
+   [
+    "Which keyword declares a block-scoped variable?",
+    [
+     "var",
+     "let",
+     "def",
+     "dim"
+    ],
+    1
+   ],
+   [
+    "What does [1,2,3].map(x => x * 2) return?",
+    [
+     "[1,2,3]",
+     "[2,4,6]",
+     "6",
+     "undefined"
+    ],
+    1
+   ],
+   [
+    "Which method converts JSON text to an object?",
+    [
+     "JSON.parse",
+     "JSON.stringify",
+     "JSON.object",
+     "JSON.load"
+    ],
+    0
+   ]
+  ],
+  "React": [
+   [
+    "Which hook stores component state?",
+    [
+     "useEffect",
+     "useState",
+     "useRef",
+     "useMemo"
+    ],
+    1
+   ],
+   [
+    "What must list items have for stable rendering?",
+    [
+     "id",
+     "key",
+     "ref",
+     "name"
+    ],
+    1
+   ],
+   [
+    "Props are...",
+    [
+     "Mutable by the child",
+     "Read-only inputs",
+     "Global state",
+     "CSS classes"
+    ],
+    1
+   ]
+  ],
+  "Python": [
+   [
+    "Which structure is immutable?",
+    [
+     "list",
+     "dict",
+     "tuple",
+     "set"
+    ],
+    2
+   ],
+   [
+    "What does len(\"abc\") return?",
+    [
+     "2",
+     "3",
+     "4",
+     "error"
+    ],
+    1
+   ],
+   [
+    "Which keyword defines a function?",
+    [
+     "func",
+     "def",
+     "function",
+     "lambda only"
+    ],
+    1
+   ]
+  ],
+  "SQL": [
+   [
+    "Which clause filters rows?",
+    [
+     "ORDER BY",
+     "GROUP BY",
+     "WHERE",
+     "LIMIT"
+    ],
+    2
+   ],
+   [
+    "Which JOIN returns only matching rows?",
+    [
+     "LEFT",
+     "INNER",
+     "FULL",
+     "CROSS"
+    ],
+    1
+   ],
+   [
+    "Which function counts rows?",
+    [
+     "SUM",
+     "COUNT",
+     "TOTAL",
+     "ROWS"
+    ],
+    1
+   ]
+  ],
+  "Git": [
+   [
+    "Which command creates a new branch and switches to it?",
+    [
+     "git branch -d",
+     "git checkout -b",
+     "git merge",
+     "git stash"
+    ],
+    1
+   ],
+   [
+    "Which command uploads commits to a remote?",
+    [
+     "git pull",
+     "git fetch",
+     "git push",
+     "git clone"
+    ],
+    2
+   ],
+   [
+    "What does git status show?",
+    [
+     "Remote URL",
+     "Working tree state",
+     "Commit history",
+     "Tags"
+    ],
+    1
+   ]
+  ],
+  "CSS": [
+   [
+    "Which property makes a flex container?",
+    [
+     "display: flex",
+     "position: flex",
+     "float: flex",
+     "flex: container"
+    ],
+    0
+   ],
+   [
+    "Which unit is relative to the root font size?",
+    [
+     "px",
+     "em",
+     "rem",
+     "pt"
+    ],
+    2
+   ],
+   [
+    "Which selector targets an id?",
+    [
+     ".box",
+     "#box",
+     "*box",
+     "&box"
+    ],
+    1
+   ]
+  ]
+ },
+ "mentors": [
+  {
+   "name": "Ayesha Khan",
+   "role": "Senior Frontend Engineer",
+   "tags": [
+    "React",
+    "TypeScript"
+   ]
+  },
+  {
+   "name": "Hassan Raza",
+   "role": "Data Science Lead",
+   "tags": [
+    "Python",
+    "Machine Learning"
+   ]
+  },
+  {
+   "name": "Sara Malik",
+   "role": "DevOps Architect",
+   "tags": [
+    "AWS",
+    "Kubernetes"
+   ]
+  },
+  {
+   "name": "Bilal Ahmed",
+   "role": "Product Designer",
+   "tags": [
+    "Figma",
+    "User Research"
+   ]
+  }
+ ]
+}

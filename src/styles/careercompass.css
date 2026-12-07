@@ -1,0 +1,46 @@
+/* CareerCompass page classes, restyled with the SkillPath theme variables (themes.css) so every theme works. Loaded last. */
+.page { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.page-head h1 { font-size: 1.7rem; font-weight: 750; }
+.page-head p { margin-top: 2px; }
+.page a { color: var(--cyan); font-weight: 600; } .page a:hover { text-decoration: underline; }
+.page .card { margin: 0; }
+.card > h3 { margin-bottom: 12px; font-size: 1.1rem; font-weight: 650; }
+.card p { margin: 0 0 8px; } .card p:last-child { margin-bottom: 0; }
+.card input, .card select, .card textarea { margin: 5px 0; }
+.grid { display: grid; gap: 18px; } .two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } .three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.row { display: flex; gap: 10px; margin: 6px 0; flex-wrap: wrap; align-items: center; } .between { justify-content: space-between; }
+.row input { flex: 1; width: auto; min-width: 140px; margin: 0; } .row .btn { margin-top: 0; }
+.page input[type="number"], .page input[type="search"], .page input[type="file"] { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); }
+.page select { width: 100%; }
+.center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.big { font-size: 1.8rem; color: var(--blue); } .error { color: var(--red); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 10px 18px; font-weight: 600; border: 1px solid transparent; color: #fff; background: var(--grad); box-shadow: 0 8px 22px rgba(var(--blue-rgb), .3); transition: transform .2s, box-shadow .2s; margin-top: 6px; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(var(--purple-rgb), .4); }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--border); box-shadow: none; } .btn.ghost:hover:not(:disabled) { border-color: var(--blue); background: rgba(var(--blue-rgb), .08); transform: none; }
+.btn.block { display: flex; width: 100%; justify-content: flex-start; text-align: left; margin: 8px 0; }
+.chips { margin: 8px 0; } .chip { display: inline-block; } .chip[role="button"] { cursor: pointer; }
+.chip.active, .chip.good { background: var(--grad); border-color: transparent; color: #fff; } .chip.active:hover, .chip.good:hover { color: #fff; }
+.chip.warn { color: var(--amber); border-color: var(--amber); background: rgba(245, 185, 66, .12); }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; } .bar-label { width: 150px; font-size: .88rem; flex-shrink: 0; color: var(--text-2); }
+.bar { flex: 1; height: 8px; background: rgba(var(--line-rgb), .16); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--grad); border-radius: 999px; transition: width .5s; } .bar i.good { background: var(--green); } .bar i.warn { background: var(--amber); }
+.ring-bg { fill: none; stroke: rgba(var(--line-rgb), .2); stroke-width: 12; } .ring-fg { fill: none; stroke: var(--blue); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset .8s; }
+.ring-num { font: 800 2.4rem Inter, ui-sans-serif, system-ui, sans-serif; fill: var(--text); }
+.timeline { border-left: 3px solid var(--blue); padding-left: 16px; display: flex; flex-direction: column; gap: 18px; }
+.preview { width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.nav-link > span:first-child { width: 22px; text-align: center; }
+.sidebar nav .nav-label:first-child { padding-top: 4px; }
+.table td .btn, .table td .btn-ghost { margin: 0; }
+.toasts .toast.ok { border-left-color: var(--green); }
+@media (max-width: 620px) { .bar-label { width: 96px; } }
+@media print {
+  .sidebar, .topbar, .nav-backdrop, .verify-banner, .toasts { display: none !important; }
+  .app { display: block; } .main-area { background: #fff; } .card { box-shadow: none; break-inside: avoid; } body { background: #fff; color: #000; }
+}
+
+/* GitHub repositories and LinkedIn posts */
+.gh-head { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; } .gh-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+.repo-grid, .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
+.repo, .post-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: rgba(var(--blue-rgb), .04); min-width: 0; overflow-wrap: anywhere; }
+.repo.on { border-color: var(--blue); background: rgba(var(--blue-rgb), .12); } .repo p, .post-card p { margin: 0; }
+.post-media { width: 100%; max-height: 320px; object-fit: cover; border-radius: 10px; background: #000; }
