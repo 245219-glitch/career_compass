@@ -1,3 +1,17 @@
-node_modules
-dist
-server/.env
+# dependencies
+node_modules/
+
+# secrets: never commit real .env files (only the .env.example templates)
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# build output and runtime files
+frontend/dist/
+backend/src/folio/public/uploads/*
+!backend/src/folio/public/uploads/.gitkeep
+*.log
+.DS_Store

@@ -2,17 +2,14 @@
   "name": "careercompass",
   "private": true,
   "version": "2.0.0",
-  "type": "module",
+  "description": "CareerCompass monorepo: frontend (React + Vite) and backend (Node.js / Express + MySQL + Sequelize)",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "server": "npm --prefix server start",
-    "start": "npm --prefix server start",
+    "install:all": "npm --prefix frontend install && npm --prefix backend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
     "app": "npm run build && npm run start",
-    "install:all": "npm install && npm --prefix server install",
-    "test": "npm --prefix server test"
-  },
-  "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1", "react-router-dom": "^6.28.0" },
-  "devDependencies": { "@vitejs/plugin-react": "^4.3.1", "vite": "^5.4.0" }
+    "test": "npm --prefix backend test"
+  }
 }

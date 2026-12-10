@@ -1,0 +1,21 @@
+{
+  "name": "careercompass-backend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CareerCompass API: Express + MySQL (Sequelize ORM), role-based auth, admin console API and the embedded Folio Studio portfolio maker",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.22.3",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.9.7",
+    "nodemailer": "^6.9.16",
+    "sequelize": "^6.37.3"
+  }
+}
