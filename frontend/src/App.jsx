@@ -17,11 +17,11 @@ import { PortfolioMakerProvider, useApp as useMaker } from './portfolio/context/
 const page = (loader, name = 'default') => lazy(() => loader().then((m) => ({ default: m[name] })));
 const Dashboard = page(() => import('./pages/Dashboard'));
 const Recommend = page(() => import('./pages/Careers'), 'Recommend'), GapAnalysis = page(() => import('./pages/Careers'), 'GapAnalysis');
-const ProfileAnalysis = page(() => import('./pages/GitHub'), 'ProfileAnalysis'), RepoCheck = page(() => import('./pages/GitHub'), 'RepoCheck');
+const ProfileAnalysis = page(() => import('./pages/GitHub'), 'ProfileAnalysis'), RepoCheck = page(() => import('./pages/RepoCheck'), 'RepoCheck');
 const Portfolio = page(() => import('./pages/Portfolio'));
 const ProjectReview = page(() => import('./pages/Projects'), 'ProjectReview'), ProjectIdeas = page(() => import('./pages/Projects'), 'ProjectIdeas');
-const Roadmap = page(() => import('./pages/Learning'), 'Roadmap'), Quiz = page(() => import('./pages/Learning'), 'Quiz');
-const Market = page(() => import('./pages/Market'), 'Market'), Salary = page(() => import('./pages/Market'), 'Salary');
+const Roadmap = page(() => import('./pages/Roadmap'), 'Roadmap'), Quiz = page(() => import('./pages/Learning'), 'Quiz');
+const Market = page(() => import('./pages/Market'), 'Market');
 const CvTools = page(() => import('./pages/CareerTools'), 'CvTools'), Jobs = page(() => import('./pages/CareerTools'), 'Jobs'), Interview = page(() => import('./pages/CareerTools'), 'Interview');
 const Admin = page(() => import('./pages/Admin'), 'Admin'), Community = page(() => import('./pages/Admin'), 'Community');
 const PortfolioBuilder = page(() => import('./portfolio/pages/PortfolioBuilder.jsx'));
@@ -35,7 +35,7 @@ const NAV = [
   ['Career', [
     ['rec', 'Skills to Career', '🎯', Recommend], ['gap', 'Skill Gap', '📐', GapAnalysis],
     ['road', 'Roadmap', '🗺️', Roadmap], ['quiz', 'Skill Quiz', '✅', Quiz],
-    ['market', 'Market Demand', '📈', Market], ['salary', 'Salary', '💰', Salary],
+    ['market', 'Market & Salary', '📈', Market],
   ]],
   ['Profile', [
     ['prof', 'GitHub & LinkedIn', '🔗', ProfileAnalysis], ['repo', 'Repo Quality', '🔍', RepoCheck],
