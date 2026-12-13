@@ -6,6 +6,7 @@ const env = require('./config/env');
 const folio = require('./folio');
 const { securityHeaders, corsMiddleware, requestLogger } = require('./middleware/security');
 const { limit } = require('./middleware/rateLimit');
+const liveEvents = require('./middleware/liveEvents');
 const { apiNotFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -18,6 +19,7 @@ app.use(express.json({ limit: '5mb' }));
 app.use(requestLogger);
 app.use('/api', limit('api', 300, 60e3)); // overall cap for every API call
 
+app.use('/api', liveEvents); // pushes live updates after every successful change
 app.use('/api', require('./routes'));
 
 // Folio Studio (portfolio maker) endpoints are public, so they get their own limits (create, PIN guessing, messages, syncs).
