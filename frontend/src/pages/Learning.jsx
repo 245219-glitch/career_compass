@@ -1,33 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Page, Card, Chip, TargetSelect } from '../components/ui';
-import { matchCareer } from '../utils/scoring';
-
-export function Roadmap() {
-  const { skills, target, careers } = useApp();
-  const [months, setMonths] = useState(3);
-  const career = careers.find((c) => c.name === target);
-  const missing = career ? matchCareer(skills, career).missing : [];
-  const weeksEach = Math.max(1, Math.floor((months * 4) / (missing.length || 1)));
-  return (
-    <Page title="Learning Roadmap" hint="A step-by-step plan with free resources.">
-      <Card>
-        <TargetSelect />
-        <label>Job-ready in <b>{months}</b> months <input type="range" min="1" max="12" value={months} onChange={(e) => setMonths(+e.target.value)} /></label>
-      </Card>
-      <div className="timeline">
-        {missing.map((s, i) => (
-          <Card key={s} title={`Weeks ${i * weeksEach + 1}-${(i + 1) * weeksEach}: ${s}`}>
-            <a href={`https://www.freecodecamp.org/news/search?query=${encodeURIComponent(s)}`} target="_blank" rel="noreferrer">freeCodeCamp: {s}</a><br />
-            <a href={`https://www.youtube.com/results?search_query=${encodeURIComponent(s + ' full course')}`} target="_blank" rel="noreferrer">YouTube full courses</a><br />
-            <a href="https://roadmap.sh" target="_blank" rel="noreferrer">roadmap.sh overview</a>
-          </Card>
-        ))}
-        {career && !missing.length && <Card><p>No gaps left. Focus on projects and interviews.</p></Card>}
-      </div>
-    </Page>
-  );
-}
+import { Page, Card, Chip } from '../components/ui';
 
 export function Quiz() {
   const { questions, quiz, set } = useApp();
