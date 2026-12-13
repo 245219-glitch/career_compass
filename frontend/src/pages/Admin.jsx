@@ -5,6 +5,7 @@ import { Page, Card, Chip, Bar } from '../components/ui';
 import { api } from '../services/api';
 import { ADMIN_SECTIONS } from '../constants/adminSections';
 import { usePagedList } from '../hooks/usePagedList';
+import { useLiveTopic } from '../hooks/useLive';
 import Pagination from '../components/common/Pagination';
 import SortHeader from '../components/common/SortHeader';
 
@@ -26,6 +27,8 @@ export function Admin({ section = 'dash' }) {
     try { const r = await api('/api/admin/' + what); setD((x) => ({ ...x, [what]: r })); setErr(''); } catch (e) { setErr(e.message); }
   }, []);
   useEffect(() => { setErr(''); setMsg(''); const w = { dash: 'stats', folios: 'portfolios' }[tab]; if (w) load(w); if (tab === 'careers') refreshCatalog(); }, [tab, load, refreshCatalog]);
+  // live: a student or another administrator changed something, so reload the dashboard numbers / portfolio list now
+  useLiveTopic(['stats', 'portfolios'], () => { const w = { dash: 'stats', folios: 'portfolios' }[tab]; if (w) load(w); });
   const run = async (fn, what, ok) => { setErr(''); setMsg(''); try { const r = await fn(); setMsg(ok); if (typeof what === 'function') await what(); else if (what) await load(what); await refreshCatalog(); return r; } catch (e) { setErr(e.message); return undefined; } };
 
   return (
@@ -280,8 +283,11 @@ function Log() {
 
 export function Community() {
   const [sent, setSent] = useState([]), [err, setErr] = useState('');
-  useEffect(() => { api('/api/cc/mentor-requests').then((r) => setSent(r.requests.map((x) => x.mentor))).catch(() => {}); }, []);
-  const request = async (name) => { setErr(''); try { await api('/api/cc/mentor-requests', { method: 'POST', body: { mentor: name } }); setSent((s) => [...s, name]); } catch (e) { setErr(e.message); } };
+  const loadSent = useCallback(() => api('/api/cc/mentor-requests').then((r) => setSent(r.requests)).catch(() => {}), []);
+  useEffect(() => { loadSent(); }, [loadSent]);
+  useLiveTopic(['mentor'], loadSent); // an administrator approved or declined a request: show it now
+  const request = async (name) => { setErr(''); try { await api('/api/cc/mentor-requests', { method: 'POST', body: { mentor: name } }); await loadSent(); } catch (e) { setErr(e.message); } };
+  const statusOf = (name) => (sent.find((x) => x.mentor === name) || {}).status;
   return (
     <Page title="Community & Mentors" hint="Connect with mentors in your field (sample profiles). Requests are saved and reviewed by an administrator.">
       {err && <p className="error">{err}</p>}
@@ -290,7 +296,9 @@ export function Community() {
           <Card key={m.name} title={m.name}>
             <p className="muted">{m.role}</p>
             <div className="chips">{m.tags.map((t) => <Chip key={t}>{t}</Chip>)}</div>
-            <button className="btn" disabled={sent.includes(m.name)} onClick={() => request(m.name)}>{sent.includes(m.name) ? 'Request sent' : 'Request mentorship'}</button>
+            {statusOf(m.name)
+              ? <Chip tone={statusOf(m.name) === 'approved' ? 'good' : statusOf(m.name) === 'declined' ? 'warn' : ''}>Request {statusOf(m.name)}</Chip>
+              : <button className="btn" onClick={() => request(m.name)}>Request mentorship</button>}
           </Card>
         ))}
       </div>

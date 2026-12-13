@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { api } from '../services/api';
+import { useLiveTopic } from '../hooks/useLive';
 
 // CCA edition: the user's data is saved in MySQL through the server (auto-saved), and the career / quiz catalog
 // is read from the database, where administrators manage it. The context API is the same as the original
@@ -16,6 +17,7 @@ export function AppProvider({ children }) {
   stateRef.current = state;
 
   const refreshCatalog = useCallback(async () => setCatalog(await api('/api/cc/catalog')), []);
+  useLiveTopic(['catalog'], () => { refreshCatalog().catch(() => {}); }); // an administrator changed careers or quiz questions: show it now
   const load = useCallback(async () => {
     setLoadError('');
     try {
