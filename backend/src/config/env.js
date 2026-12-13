@@ -18,6 +18,7 @@ module.exports = {
     password: process.env.DB_PASSWORD || '',
     name: text(process.env.DB_NAME, 'careercompass_db'),
   },
+  groq: { apiKey: text(process.env.GROQ_API_KEY), model: text(process.env.GROQ_MODEL, 'openai/gpt-oss-120b'), baseUrl: text(process.env.GROQ_BASE_URL, 'https://api.groq.com/openai/v1').replace(/\/+$/, '') },
   admin: { email: text(process.env.ADMIN_EMAIL).toLowerCase(), password: process.env.ADMIN_PASSWORD || '', name: text(process.env.ADMIN_NAME, 'Administrator') },
   paths: {
     schema: path.join(__dirname, '..', '..', 'db'),
