@@ -15,3 +15,9 @@ backend/src/folio/public/uploads/*
 !backend/src/folio/public/uploads/.gitkeep
 *.log
 .DS_Store
+
+# editor and tooling folders
+.vscode/
+.idea/
+coverage/
+*.tmp
