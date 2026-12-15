@@ -3,6 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "description": "CareerCompass monorepo: frontend (React + Vite) and backend (Node.js / Express + MySQL + Sequelize)",
+  "license": "MIT",
   "scripts": {
     "install:all": "npm --prefix frontend install && npm --prefix backend install",
     "dev:backend": "npm --prefix backend run dev",
