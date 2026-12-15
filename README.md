@@ -88,6 +88,13 @@ Administrator topics are never sent to students.
 
 A repository scores 1 point for each of: description, topics, license, pushed in the last 12 months, website/demo link, at least one star or fork (6 points = 100%).
 
+## Troubleshooting
+
+- **Cannot connect to the database**: make sure MySQL is running in XAMPP and that `DB_PASSWORD` in `backend/.env` matches your MySQL password.
+- **Port already in use**: close the other program using port 5000 or 5173, or change the port in `backend/.env` / `frontend/vite.config.js`.
+- **AI pages show saved data only**: `GROQ_API_KEY` is missing in `backend/.env`; add it and restart the backend.
+- **Admin cannot log in**: check `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`, then restart the backend.
+
 ## Git workflow
 
 See `docs/GIT_WORKFLOW.md`.
