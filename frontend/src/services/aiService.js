@@ -9,3 +9,4 @@ export const aiSkills = (career, refresh) => ask('skills', { career }, refresh);
 export const aiMarket = (career, refresh) => ask('market', { career }, refresh);
 export const aiMarketOverview = (careers, refresh) => ask('market-overview', { careers }, refresh);
 export const aiRoadmap = (career, have, months, refresh) => ask('roadmap', { career, have, months }, refresh);
+export const aiCv = (cv, career, refresh) => ask('cv', { cv, career }, refresh);
