@@ -1,3 +1,4 @@
+
 // AI (Groq, replaced by a local mock server) and live updates (Server-Sent Events).
 // Run with: npm test   Uses its own server (port 5057), mock Groq (port 5058) and database (careercompass_test2).
 const { test, before, after } = require('node:test');
@@ -16,6 +17,7 @@ const REPLIES = {
   skills: { career: 'Data Scientist', skills: [{ name: 'Python', level: 'core', why: 'Main language' }, { name: 'SQL', level: 'core', why: 'Query data' }, { name: 'Statistics', level: 'important', why: 'Models' }, { name: 'python', level: 'bonus', why: 'duplicate' }, { name: 'Pandas', level: 'weird', why: 'x' }] },
   market: { career: 'Data Scientist', demand: { pk: 140, global: 88 }, trend: 'rising', summary: 'Growing fast.', salary: { pkr: [150, 300, 600], usd: [60, 110, 170] }, hotSkills: ['Python', 'SQL'], roles: ['ML Engineer'] },
   overview: { careers: [{ name: 'web developer', pk: 80, global: 90, trend: 'stable' }, { name: 'Not In List', pk: 1, global: 1 }], hotSkills: [{ name: 'Git', pct: 90 }] },
+  cv: { score: 140, verdict: 'Solid start', summary: 'A junior profile.', strengths: ['Clear projects'], improvements: [{ section: 'Experience', issue: 'No numbers', fix: 'Add results', priority: 'high' }, { section: 'Nope', issue: 'x', fix: 'y', priority: 'urgent' }, { section: 'Skills', issue: '', fix: 'dropped' }], missingKeywords: ['Docker', 'Docker'], rewrites: [{ before: 'Worked on site', after: 'Built the site' }, { before: '', after: 'ignored' }], suggestedSummary: 'Developer.' },
   roadmap: { career: 'Data Scientist', summary: 'Plan', phases: [{ title: 'Python basics', weeks: '1-4', skills: ['Python'], goals: ['Write scripts'], practice: 'Build a CLI', resources: [{ type: 'video', query: 'python course' }, { type: 'x', query: 'https://evil.example' }] }], finalProjects: ['Churn model'] },
 };
 
@@ -106,6 +108,17 @@ test('ai: roadmap has phases and resources are search phrases only', async () =>
   const r = await (await student()).post('/api/ai/roadmap', { career: 'Data Scientist', have: ['SQL'], months: 99 });
   assert.equal(r.status, 200); assert.equal(r.json.months, 12); assert.equal(r.json.phases[0].title, 'Python basics');
   assert.equal(r.json.phases[0].resources[1].type, 'course');
+});
+
+test('ai: CV review is validated, cleaned and cached', async () => {
+  const c = await student(), cv = 'Jane Doe, jane@example.com. Education: BSCS. Projects: built a web shop with React and Node. Skills: JavaScript, React, SQL. '.repeat(3);
+  assert.equal((await c.post('/api/ai/cv', { cv: 'too short' })).status, 400);
+  assert.equal((await c.post('/api/ai/cv', { cv: 'x'.repeat(12001) })).status, 400);
+  const before = groqCalls, r = await c.post('/api/ai/cv', { cv, career: 'Web Developer' });
+  assert.equal(r.status, 200); assert.equal(r.json.score, 100);
+  assert.deepEqual(r.json.improvements.map((x) => [x.section, x.priority]), [['Experience', 'high'], ['Other', 'medium']]);
+  assert.deepEqual(r.json.missingKeywords, ['Docker']); assert.equal(r.json.rewrites.length, 1);
+  assert.equal((await c.post('/api/ai/cv', { cv, career: 'Web Developer' })).json.cached, true); assert.equal(groqCalls, before + 1);
 });
 
 test('ai: without a key the API answers 503 with a clear message', async () => {
