@@ -1,6 +1,7 @@
 // AI endpoints for logged-in users. All validation happens here; the Groq call lives in services/aiService.js.
 const env = require('../config/env');
 const ai = require('../services/aiService');
+const cvService = require('../services/cvService');
 const { bad } = require('../utils/response');
 
 // Turns errors from the AI service (they carry an HTTP status) into the normal error response.
@@ -21,3 +22,4 @@ exports.roadmap = guard((req) => {
   const months = Math.min(12, Math.max(1, Math.round(Number(req.body.months)) || 3));
   return ai.roadmap(ai.cleanCareer(req.body.career), names(req.body.have, 40, 40), months, !!req.body.refresh);
 });
+exports.cv = guard((req) => cvService.analyze(cvService.cleanCv(req.body.cv), req.body.career ? ai.cleanCareer(req.body.career) : '', !!req.body.refresh));

@@ -13,5 +13,6 @@ router.post('/skills', wrap(c.skills));
 router.post('/market', wrap(c.market));
 router.post('/market-overview', wrap(c.marketOverview));
 router.post('/roadmap', wrap(c.roadmap));
+router.post('/cv', wrap(c.cv));
 
 module.exports = router;
