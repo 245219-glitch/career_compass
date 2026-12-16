@@ -92,4 +92,4 @@ const roadmap = (career, have, months, refresh) => cached(`roadmap|${career.toLo
   return { career: str(r.career, 60) || career, months, summary: str(r.summary, 400), phases, finalProjects: list(r.finalProjects, 3, 160) };
 });
 
-module.exports = { cleanCareer, skills, market, marketOverview, roadmap, fail };
+module.exports = { cleanCareer, skills, market, marketOverview, roadmap, fail, askJson, cached, str, list, num };

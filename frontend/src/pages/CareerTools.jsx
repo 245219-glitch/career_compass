@@ -1,42 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { INTERVIEW, JOBS } from '../data/careers';
-import { ALL_SKILLS } from '../data/careers';
-import { Page, Card, Chip, Bar, Ring, download } from '../components/ui';
-import { extractSkills } from '../utils/scoring';
-
-export function CvTools() {
-  const { user, skills } = useApp();
-  const [cv, setCv] = useState('');
-  const words = cv.trim().split(/\s+/).filter(Boolean).length;
-  const checks = [
-    ['Email address', /\S+@\S+\.\S+/.test(cv), 'Add a professional email.'],
-    ['Phone number', /\+?\d[\d\s-]{8,}/.test(cv), 'Add a phone number.'],
-    ['Education section', /education|university|bachelor|degree/i.test(cv), 'Add an Education section.'],
-    ['Experience or projects', /experience|project|internship/i.test(cv), 'Add Experience or Projects.'],
-    ['Measurable results', /\d+\s?(%|x|users|ms)/i.test(cv), 'Quantify impact (e.g. "cut load time by 40%").'],
-    ['Skills section', /skills/i.test(cv), 'Add a Skills section.'],
-    ['Good length (200-700 words)', words >= 200 && words <= 700, 'Aim for one page: 200-700 words.'],
-    ['Enough skill keywords', extractSkills(cv, ALL_SKILLS).length >= 5, 'List at least 5 relevant skills for ATS keywords.'],
-  ];
-  const score = Math.round((checks.filter((c) => c[1]).length / checks.length) * 100);
-  const build = () => download('cv.html', `<html><body style="font-family:sans-serif;max-width:700px;margin:auto"><h1>${user.name}</h1><p>${user.email}</p><h2>Skills</h2><p>${skills.join(', ')}</p><h2>Details</h2><pre style="white-space:pre-wrap;font:inherit">${cv.replace(/</g, '&lt;')}</pre></body></html>`);
-  return (
-    <Page title="CV Analyzer & Builder" hint="Paste your CV text (or load a .txt file) for an ATS score and tips.">
-      <div className="grid two">
-        <Card title="Your CV">
-          <textarea rows={12} value={cv} onChange={(e) => setCv(e.target.value)} placeholder="Paste CV text here..." />
-          <input type="file" accept=".txt" onChange={(e) => e.target.files[0]?.text().then(setCv)} />
-          <button className="btn" onClick={build} disabled={!cv}>Download CV</button>
-        </Card>
-        <Card title="ATS score" className="center">
-          <Ring value={score} />
-          {checks.filter((c) => !c[1]).map((c) => <p key={c[0]}><Chip tone="warn">Fix</Chip> {c[2]}</p>)}
-        </Card>
-      </div>
-    </Page>
-  );
-}
+import { Page, Card, Chip, Bar } from '../components/ui';
 
 export function Jobs() {
   const { skills } = useApp();
